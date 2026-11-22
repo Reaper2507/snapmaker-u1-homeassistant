@@ -13,7 +13,7 @@ A community dashboard by [Reaper2507](https://github.com/Reaper2507) for the Sna
 
 ## Dashboard views
 
-[Full dashboard](#full-dashboard) · [Minimal](#minimal) · [Maintenance & diagnostics](#maintenance--diagnostics)
+[Full dashboard](#full-dashboard) · [Minimal](#minimal) · [Maintenance & diagnostics](#maintenance--diagnostics) · [Mobile](#mobile--companion-app)
 
 ### Full dashboard
 
@@ -25,11 +25,13 @@ Further down, the same view shows the print files, history, timelapses and the c
 
 ![Lower section of the full dashboard with print files, history tabs and the current layer](screenshots/dashboard-full-files.png)
 
+> 💡 *Prefer a single continuous view? [View the complete full-height desktop dashboard](screenshots/dashboard-full-desktop.png).*
+
 ### Minimal
 
 A compact view of the printer, camera, job progress and estimated finish time, with recent files and the current layer below.
 
-![Minimal dashboard during a print, with camera, ETA, recent files and layer preview](screenshots/dashboard-minimal-printing.png)
+![Minimal dashboard with camera, ETA, recent files and layer preview](screenshots/dashboard-minimal-printing.png)
 
 ### Maintenance & diagnostics
 
@@ -37,7 +39,13 @@ Maintenance intervals, temperature history, an 11 × 11 bed mesh, the G-code con
 
 ![Maintenance dashboard with service intervals, temperatures, bed mesh and system diagnostics](screenshots/dashboard-maintenance-printing.png)
 
-[More screenshots, including Cutaway and mobile](https://reaper2507.github.io/snapmaker-u1-homeassistant/homeassistant.html#showcase)
+### Mobile & Companion App
+
+Vertical stacked layout optimized for smartphones and the Home Assistant Companion App.
+
+![Mobile dashboard view](screenshots/dashboard-mobile.png)
+
+[More screenshots, including Cutaway and interactive gallery](https://reaper2507.github.io/snapmaker-u1-homeassistant/#showcase)
 
 ## Features
 

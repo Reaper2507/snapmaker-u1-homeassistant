@@ -27,7 +27,7 @@ SOFTWARE.
 (() => {
   // frontend/src/const.js
   var DOMAIN = "snapmaker_u1_card";
-  var CARD_VERSION = "2.0.0";
+  var CARD_VERSION = "2.3.0";
   var BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
   var SUFFIX = ["", "1", "2", "3"];
   var SECTIONS = [
@@ -8168,6 +8168,7 @@ class U1FusionShowcaseHero extends HTMLElement {
     this.limits = config.axis_limits;
     this.controlSource = config.controls_source;
     this.studioOnly = config.studio_only === true;
+    if (config.preset && Object.hasOwn(presets, config.preset)) this.preference.preset = config.preset;
     this._config = config;
     this.showPrintActions = config.show_print_actions === true && !config.navigation_path;
     this.showFilamentHeat = config.show_filament_heat === true && !config.navigation_path;
