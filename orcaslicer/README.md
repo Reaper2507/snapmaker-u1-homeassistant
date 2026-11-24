@@ -66,17 +66,32 @@ Tuned for the Phaetus high-flow hotend and high-speed motion system. All presets
 
 ## Machine presets (LAN mode)
 
-- [Snapmaker U1 (0.4 nozzle) - Edelstahl LAN](machine/Snapmaker%20U1%20%280.4%29%20-%20Edelstahl%20LAN.json)
-- [Snapmaker U1 (0.6 nozzle) - Edelstahl LAN](machine/Snapmaker%20U1%20%280.6%29%20-%20Edelstahl%20LAN.json)
-- [Snapmaker U1 (0.4 nozzle) - Carbon-Platte (PLA) LAN](machine/Snapmaker%20U1%20%280.4%20nozzle%29%20-%20Carbon-Platte%20%28PLA%29%20LAN.json) *(with custom Carbon-Fiber bed texture [`Snapmaker U1_carbon_bed.png`](machine/Snapmaker%20U1_carbon_bed.png))*
-- [Snapmaker U1 (0.6 nozzle) - Carbon-Platte (PLA) LAN](machine/Snapmaker%20U1%20%280.6%20nozzle%29%20-%20Carbon-Platte%20%28PLA%29%20LAN.json) *(with custom Carbon-Fiber bed texture [`Snapmaker U1_carbon_bed.png`](machine/Snapmaker%20U1_carbon_bed.png))*
+- `Snapmaker U1 (0.4 nozzle) - Edelstahl LAN` (4× 0.4 mm Stainless Steel)
+- `Snapmaker U1 (0.4+0.6 nozzle) - Mix LAN` (T1/T3 = 0.4 mm Stainless Steel, T2/T4 = 0.6 mm Hardened Steel)
+- `Snapmaker U1 (0.6 nozzle) - Hardened Steel LAN` (4× 0.6 mm Hardened Steel)
 
-These presets configure direct LAN upload to the U1 and pre-set stainless-steel nozzle thermal offsets. The **Carbon-Platte (PLA)** profiles additionally set `High Temp Plate` (Smooth PEI), load the custom Carbon-Fiber weave bed texture, apply the `-0.07 mm` U1 Carbon/Smooth-PEI Z-offset unconditionally in `machine_start_gcode`, and pair with PLA-only filament presets (**60 °C** initial / **55–60 °C** ongoing, plate limit `< 80 °C`, no glue).
+These presets configure direct LAN upload (Moonraker) to the U1 and set nozzle diameters / types per toolhead.
 
-### Carbon-Fiber Plate PLA presets
+---
 
-- [`Snapmaker Carbon-Platte PLA (Original)`](filament/Snapmaker%20Carbon-Platte%20PLA%20%28Original%29.json) *(0.4 mm & 0.6 mm — 60 °C first layer / 55 °C print, 220 °C / 215 °C nozzle, 30 % AUX)*
-- [`Snapmaker Carbon-Platte PLA (Original) (0.6 Nozzle)`](filament/Snapmaker%20Carbon-Platte%20PLA%20%28Original%29%20%280.6%20Nozzle%29.json) *(0.6 mm high-flow — 60 °C / 55 °C bed, 220 °C nozzle)*
+## Lokale Plugin-Patches & Sonderlösungen (Wartungshinweis)
+
+Bei Änderungen an Drucker-Profilnamen, Spooler oder U1 Control sind folgende lokale Besonderheiten außerhalb dieses Repos zwingend mitzuprüfen:
+
+1. **Spooler-Plugin-Patch (`filament_profiles.py`):**
+   - **Pfad:** `%APPDATA%\OrcaSlicer\orca_plugins\spooler_any.whl\__whl_extracted__\spooler\spooler\filament_profiles.py` (Funktion `profile_preset`, ca. Zeile 227)
+   - **Grund:** Spooler generiert die lokalen Filament-JSONs (`_local\spooler\filament\*.json`) bei jedem Spoolman-Sync neu und setzt `compatible_printers` hart im Code. Ohne diesen Patch werden eigene LAN-Druckernamen überschrieben bzw. veraltete Namen eingetragen.
+   - **Aktuell gepatchte Zuordnung:**
+     - `0.4` → zusätzlich `Snapmaker U1 (0.4 nozzle) - Edelstahl LAN` und `Snapmaker U1 (0.4+0.6 nozzle) - Mix LAN`
+     - `0.6` → zusätzlich `Snapmaker U1 (0.6 nozzle) - Hardened Steel LAN` und `Snapmaker U1 (0.4+0.6 nozzle) - Mix LAN`
+   - **Achtung bei Plugin-Update:** Wenn das Spooler-Plugin über den Marketplace aktualisiert wird, entpackt OrcaSlicer die `.whl` neu und überschreibt diesen Patch — danach muss `filament_profiles.py` erneut angepasst werden.
+
+2. **Zwei OrcaSlicer-Profilordner (Lokal + Cloud-Account):**
+   - OrcaSlicer hält Profile parallel in `%APPDATA%\OrcaSlicer\user\default\` und `%APPDATA%\OrcaSlicer\user\fbf669ff-d249-4fab-b81b-954753d26532\` (inkl. jeweils `_local\spooler\filament\`). Änderungen immer in beiden Pfaden synchron halten.
+
+3. **U1 Control („Auf Projektfilamente anwenden“) – Bekannte Plugin-Grenzen:**
+   - **Leere Toolheads:** Toolheads ohne geladenes Filament (`Kein Filament`) werden von `u1control` (`sync_project`) übersprungen; der zugehörige Slot im Prepare-Tab behält den Wert aus der `.3mf`-Datei.
+   - **Farbübertragung:** OrcaSlicer 2.5.x blockiert das Setzen von `filament_colour` über die Plugin-API (`orca.host.preset.filament.begin_update`), weil `filament_colour` als Projekt- und nicht als Preset-Einstellung gilt. `u1control` belässt die Projektfarben daher unverändert.
 
 ---
 
