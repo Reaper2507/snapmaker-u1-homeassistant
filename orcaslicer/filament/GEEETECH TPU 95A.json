@@ -1,88 +1,88 @@
 {
-    "inherits": "Snapmaker TPU 95A @U1",
-    "compatible_printers": [
-        "Snapmaker U1 (0.4 nozzle)",
-        "Snapmaker U1 (0.4 nozzle) - Edelstahl LAN",
-        "Snapmaker U1 (0.6 nozzle)",
-        "Snapmaker U1 (0.6 nozzle) - Edelstahl LAN"
-    ],
-    "name": "GEEETECH TPU 95A",
-    "from": "User",
-    "version": "2.5.0.0",
-    "description": "GEEETECH TPU 95A (Transparent-Silber). Community-tuned: 225°C clear layer bonding, 50°C PEI bed (use release agent/glue), 3.5 mm³/s flow cap to prevent extruder buckling, 0.5mm retraction.",
-    "filament_max_volumetric_speed": [
-        "3.5",
-        "5.0"
-    ],
-    "nozzle_temperature": [
-        "225",
-        "225"
-    ],
-    "nozzle_temperature_initial_layer": [
-        "225",
-        "225"
-    ],
-    "textured_plate_temp": [
-        "50"
-    ],
-    "textured_plate_temp_initial_layer": [
-        "50"
-    ],
-    "hot_plate_temp": [
-        "45"
-    ],
-    "hot_plate_temp_initial_layer": [
-        "45"
-    ],
-    "nozzle_temperature_range_low": [
-        "200"
-    ],
-    "nozzle_temperature_range_high": [
-        "245"
-    ],
-    "cool_plate_temp": [
-        "30"
-    ],
-    "cool_plate_temp_initial_layer": [
-        "30"
-    ],
-    "eng_plate_temp": [
-        "30"
-    ],
-    "eng_plate_temp_initial_layer": [
-        "30"
-    ],
-    "additional_cooling_fan_speed": [
-        "0",
-        "0"
-    ],
-    "filament_type": [
-        "TPU"
-    ],
-    "filament_flow_ratio": [
-        "1.00"
-    ],
-    "enable_pressure_advance": [
-        "1"
-    ],
-    "pressure_advance": [
-        "0.015"
-    ],
-    "fan_min_speed": [
-        "60",
-        "60"
-    ],
-    "fan_max_speed": [
-        "80",
-        "80"
-    ],
-    "filament_retraction_length": [
-        "0.5"
-    ],
-    "filament_deretraction_speed": [
-        "25"
-    ],
-    "filament_density": [
-        "1.24"
-    ]
+  "inherits": "Snapmaker TPU 95A @U1",
+  "compatible_printers": [
+    "Snapmaker U1 (0.4 nozzle)",
+    "Snapmaker U1 (0.4 nozzle) - Edelstahl LAN",
+    "Snapmaker U1 (0.6 nozzle)",
+    "Snapmaker U1 (0.6 nozzle) - Hardened Steel LAN"
+  ],
+  "name": "GEEETECH TPU 95A",
+  "from": "User",
+  "version": "2.5.0.0",
+  "description": "GEEETECH TPU 95A (Transparent-Silber). Community-tuned: 225°C clear layer bonding, 50°C PEI bed (use release agent/glue), 3.5 mm³/s flow cap to prevent extruder buckling, 0.5mm retraction.",
+  "filament_max_volumetric_speed": [
+    "3.5",
+    "5.0"
+  ],
+  "nozzle_temperature": [
+    "225",
+    "225"
+  ],
+  "nozzle_temperature_initial_layer": [
+    "225",
+    "225"
+  ],
+  "textured_plate_temp": [
+    "50"
+  ],
+  "textured_plate_temp_initial_layer": [
+    "50"
+  ],
+  "hot_plate_temp": [
+    "45"
+  ],
+  "hot_plate_temp_initial_layer": [
+    "45"
+  ],
+  "nozzle_temperature_range_low": [
+    "200"
+  ],
+  "nozzle_temperature_range_high": [
+    "245"
+  ],
+  "cool_plate_temp": [
+    "30"
+  ],
+  "cool_plate_temp_initial_layer": [
+    "30"
+  ],
+  "eng_plate_temp": [
+    "30"
+  ],
+  "eng_plate_temp_initial_layer": [
+    "30"
+  ],
+  "additional_cooling_fan_speed": [
+    "0",
+    "0"
+  ],
+  "filament_type": [
+    "TPU"
+  ],
+  "filament_flow_ratio": [
+    "1.00"
+  ],
+  "enable_pressure_advance": [
+    "1"
+  ],
+  "pressure_advance": [
+    "0.015"
+  ],
+  "fan_min_speed": [
+    "60",
+    "60"
+  ],
+  "fan_max_speed": [
+    "80",
+    "80"
+  ],
+  "filament_retraction_length": [
+    "0.5"
+  ],
+  "filament_deretraction_speed": [
+    "25"
+  ],
+  "filament_density": [
+    "1.24"
+  ]
 }

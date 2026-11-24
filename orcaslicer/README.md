@@ -21,24 +21,35 @@ All presets include integrated **in-slicer hover descriptions (tooltips)** in Or
 
 ### 0.4 mm Nozzle Lineup (Standard)
 
-| Preset | Layer | Walls / Infill | Speeds (Outer/Inner/Infill) | Best For |
-| --- | --- | --- | --- | --- |
-| [U1 Balanced (0.4) - Standard, Allround](process/U1%20Balanced%20%280.4%29%20-%20Standard%2C%20Allround.json) | 0.20 mm | 3 (inner-outer-inner) · 15% Crosshatch | 200 / 300 / 350 mm/s | **The Daily Driver:** Flawless satin outer walls (200 mm/s bypasses CoreXY 120–170 mm/s VFA resonance), alternating crosshatch without nozzle scraping. |
-| [U1 Fast (0.4) - Boxen, Organizer](process/U1%20Fast%20%280.4%29%20-%20Boxen%2C%20Organizer.json) | 0.24 mm | 2 · 10% Adaptive Cubic | 220 / 380 / 400 mm/s | **High Throughput:** Bins, trays, Gridfinity, organizers. True 3D structural rigidity with hollow interior core. |
-| [U1 Functional (0.4) - Halterungen, Mechanik](process/U1%20Functional%20%280.4%29%20-%20Halterungen%2C%20Mechanik.json) | 0.20 mm | 4 (1.70 mm shell) · 20% Gyroid | 180 / 250 / 300 mm/s | **Structural Strength:** Brackets, mounts, tools. Multidirectional strength, zero crossing collisions, anti-oozing infill retracts. |
-| [U1 Draft (0.4) - Passform, Prototyp](process/U1%20Draft%20%280.4%29%20-%20Passform%2C%20Prototyp.json) | 0.24 mm | 2 · 15% Lightning | 240 / 420 / 450 mm/s | **Express Prototyping:** Rapid fitment checks, bolt holes, thread checks. Tree-branch infill supports ceilings; body stays hollow. |
-| [U1 QR-Code & Schild (0.4) - Scharf, Kontrast](process/U1%20QR-Code%20%26%20Schild%20%280.4%29%20-%20Scharf%2C%20Kontrast.json) | 0.20 mm | 2 (outer-inner) · 10% Rectilinear | 200 / 320 / 350 mm/s | **2D Signs & Plaques:** High-contrast text/QR signs. Single top wall, flat linear raster substrate for clean color contrast. |
+| Preset | Layer | Walls / Top / Bottom / Infill | Best For |
+| --- | --- | --- | --- |
+| [U1 Detail (0.4) - Figuren, Fein](process/U1%20Detail%20%280.4%29%20-%20Figuren%2C%20Fein.json) | 0.16 mm | 3 · 5/4 · 15% Gyroid | Feine Figuren, Details, sichtbare Oberflächen. |
+| [U1 Balanced (0.4) - Standard, Allround](process/U1%20Balanced%20%280.4%29%20-%20Standard%2C%20Allround.json) | 0.20 mm | 3 · 5/4 · 15% Crosshatch | **The Daily Driver:** Ausgewogener Allround-Standard. |
+| [U1 Functional (0.4) - Dick & Stabil](process/U1%20Functional%20%280.4%29%20-%20Dick%20%26%20Stabil.json) | 0.20 mm | 4 · 6/5 · 15% Gyroid | **Structural Strength:** Halterungen, Mechanik, belastbare Teile. |
+| [U1 Draft (0.4) - Schneller Prototyp](process/U1%20Draft%20%280.4%29%20-%20Schneller%20Prototyp.json) | 0.28 mm | 2 · 3/2 · 15% Lightning | **Express Prototyping:** Schnelle Passform- und Prototyp-Checks. |
+| [U1 QR-Code & Schild (0.4) - Scharf, Kontrast](process/U1%20QR-Code%20%26%20Schild%20%280.4%29%20-%20Scharf%2C%20Kontrast.json) | 0.20 mm | 2 · 4/3 · 15% Rectilinear (`classic`) | **2D Signs & Plaques:** Scharfe Schilder und QR-Codes mit Classic-Wall-Generator. |
 
 ---
 
 ### 0.6 mm Nozzle Lineup (High Volumetric Throughput)
 
-| Preset | Layer | Walls / Infill | Speeds (Outer/Inner/Infill) | Best For |
-| --- | --- | --- | --- | --- |
-| [U1 Balanced (0.6) - Allround, Gehause](process/U1%20Balanced%20%280.6%29%20-%20Allround%2C%20Gehause.json) | 0.30 mm | 2 (1.22 mm shell) · 15% Crosshatch | 200 / 320 / 360 mm/s | **0.6mm Standard:** Large enclosures and mechanical housings with double wall strength. |
-| [U1 Fast (0.6) - Grosse Schalen, Kisten](process/U1%20Fast%20%280.6%29%20-%20Grosse%20Schalen%2C%20Kisten.json) | 0.34 mm | 2 (1.18 mm shell) · 10% Adaptive Cubic | 220 / 360 / 400 mm/s | **Massive Volume:** Crates, deep storage bins, tool trays. Maximizes 0.6 mm melt zone throughput with 3 bottom shells. |
-| [U1 Functional (0.6) - Stabile Werkstattteile](process/U1%20Functional%20%280.6%29%20-%20Stabile%20Werkstattteile.json) | 0.28 mm | 3 (1.90 mm solid wall!) · 18% Gyroid | 180 / 280 / 320 mm/s | **Industrial Duty:** Heavy machine adapters, jigs, wall mounts. Multidirectional impact and vibration absorption. |
-| [U1 Draft (0.6) - Grosse Prototypen](process/U1%20Draft%20%280.6%29%20-%20Grosse%20Prototypen.json) | 0.36 mm | 2 · 15% Lightning | 230 / 380 / 420 mm/s | High-speed large volume mockups and conceptual models with hollow body. |
+| Preset | Layer | Walls / Top / Bottom / Infill | Best For |
+| --- | --- | --- | --- |
+| [U1 Balanced (0.6) - Standard, Allround](process/U1%20Balanced%20%280.6%29%20-%20Standard%2C%20Allround.json) | 0.30 mm | 2 · 3/3 · 15% Crosshatch | **0.6 mm Standard:** Gehäuse und Allround-Teile. |
+| [U1 Functional (0.6) - Dick & Stabil](process/U1%20Functional%20%280.6%29%20-%20Dick%20%26%20Stabil.json) | 0.32 mm | 3 · 4/3 · 15% Gyroid | **Industrial Duty:** Stabile Werkstattteile, Adapter, Halterungen. |
+| [U1 Fast (0.6) - Schnell & Tauglich](process/U1%20Fast%20%280.6%29%20-%20Schnell%20%26%20Tauglich.json) | 0.34 mm | 2 · 3/2 · 15% Adaptive Cubic | Hoher Durchsatz bei guter Alltagstauglichkeit. |
+| [U1 Draft (0.6) - Schneller Prototyp](process/U1%20Draft%20%280.6%29%20-%20Schneller%20Prototyp.json) | 0.38 mm | 2 · 3/2 · 15% Lightning | Schnelle große Prototypen. |
+| [U1 Max Durchsatz (0.6) - Schalen & Kisten](process/U1%20Max%20Durchsatz%20%280.6%29%20-%20Schalen%20%26%20Kisten.json) | 0.42 mm | 2 · 4/2 · 15% Adaptive Cubic | Maximaler Volumendurchsatz für große Schalen und Kisten. |
+
+---
+
+### 0.4 + 0.6 mm Mix Lineup (T1/T3 = 0.4 mm · T2/T4 = 0.6 mm)
+
+| Preset | Layer | Walls / Top / Bottom / Infill | Best For |
+| --- | --- | --- | --- |
+| [U1 Mix Figuren (0.4+0.6) - Detail & Überhänge](process/U1%20Mix%20Figuren%20%280.4%2B0.6%29%20-%20Detail%20%26%20%C3%9Cberh%C3%A4nge.json) | 0.20 mm | 3 · 5/4 · 15% Gyroid | Detaildrucke mit kombinierten 0.4/0.6-Werkzeugköpfen. |
+| [U1 Mix Balanced (0.4+0.6) - Standard, Allround](process/U1%20Mix%20Balanced%20%280.4%2B0.6%29%20-%20Standard%2C%20Allround.json) | 0.24 mm | 3 · 4/3 · 15% Crosshatch | Allround-Mix-Profil (prozentuale Linienbreiten). |
+| [U1 Mix Speed (0.4+0.6) - Schnell, Hoher Durchsatz](process/U1%20Mix%20Speed%20%280.4%2B0.6%29%20-%20Schnell%2C%20Hoher%20Durchsatz.json) | 0.28 mm | 2 · 3/2 · 15% Crosshatch | Schnelle Mix-Drucke mit hohem Durchsatz. |
 
 ---
 
@@ -92,6 +103,9 @@ Bei Änderungen an Drucker-Profilnamen, Spooler oder U1 Control sind folgende lo
 3. **U1 Control („Auf Projektfilamente anwenden“) – Bekannte Plugin-Grenzen:**
    - **Leere Toolheads:** Toolheads ohne geladenes Filament (`Kein Filament`) werden von `u1control` (`sync_project`) übersprungen; der zugehörige Slot im Prepare-Tab behält den Wert aus der `.3mf`-Datei.
    - **Farbübertragung:** OrcaSlicer 2.5.x blockiert das Setzen von `filament_colour` über die Plugin-API (`orca.host.preset.filament.begin_update`), weil `filament_colour` als Projekt- und nicht als Preset-Einstellung gilt. `u1control` belässt die Projektfarben daher unverändert.
+
+4. **Orca Cloud-Sync (`sync_user_preset: true`) und `.info`-Dateien:**
+   - Neue oder nach Cloud-Bereinigung lokal wiederhergestellte `.json`-Presets in `user\fbf669ff-...\` brauchen in der `.info`-Datei zwingend `sync_info = create` und eine leere `setting_id = `. Steht dort eine alte/nicht existierende `setting_id` mit leerem `sync_info`, schlägt der Upload mit `HTTP 409` fehl und OrcaSlicer löscht beim nächsten Start alle lokalen Presets, die nicht von `get_setting_list2` aus der Cloud kommen.
 
 ---
 

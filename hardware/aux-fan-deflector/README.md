@@ -50,7 +50,7 @@ Das Bauteil verbleibt dauerhaft in der beheizten Druckkammer und hält über Sch
 | Parameter | Empfohlener Wert | Begründung |
 | :--- | :--- | :--- |
 | **Material** | **PETG** (Schwarz / Dunkelblau) oder **ABS/ASA** | Temperaturbeständigkeit im Bauraum (PLA kann bei Betttemperaturen von 60–80°C nachgeben). |
-| **Profil** | `U1 Functional (0.4) - Halterungen, Mechanik` | Optimale Maßhaltigkeit und Festigkeit. |
+| **Profil** | `U1 Functional (0.4) - Dick & Stabil` | Optimale Maßhaltigkeit und Festigkeit. |
 | **Wandlinien (Walls)** | **6 Wände** | Macht die Halteclips elastisch-bruchfest und den Körper formstabil. |
 | **Infill** | **35% Gyroid** (oder 100% massiv) | Verhindert Resonanzschwingungen im Luftstrom. |
 | **Top / Bottom Shells** | 5 Top / 4 Bottom | Solide Deckschichten. |
