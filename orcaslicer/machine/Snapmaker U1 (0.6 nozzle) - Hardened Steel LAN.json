@@ -5,7 +5,7 @@
         "Snapmaker SnapSpeed PLA – Rot (U1-Lieferumfang)",
         "Snapmaker SnapSpeed PLA – Schwarz (U1-Lieferumfang)"
     ],
-    "default_print_profile": "U1 Functional (0.6) - Stabile Werkstattteile",
+    "default_print_profile": "U1 Balanced (0.6) - Standard, Allround",
     "from": "User",
     "host_type": "moonraker",
     "inherits": "Snapmaker U1 (0.6 nozzle)",
