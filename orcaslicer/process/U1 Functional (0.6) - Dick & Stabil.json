@@ -1,11 +1,11 @@
 {
     "from": "User",
-    "name": "U1 Functional (0.4) - Stabil, Mechanik",
-    "print_settings_id": "U1 Functional (0.4) - Stabil, Mechanik",
-    "inherits": "0.20 Standard @Snapmaker U1 (0.4 nozzle)",
+    "name": "U1 Functional (0.6) - Dick & Stabil",
+    "print_settings_id": "U1 Functional (0.6) - Dick & Stabil",
+    "inherits": "0.30 Standard @Snapmaker U1 (0.6 nozzle)",
     "compatible_printers": [
-        "Snapmaker U1 (0.4 nozzle)",
-        "Snapmaker U1 (0.4 nozzle) - Edelstahl LAN"
+        "Snapmaker U1 (0.6 nozzle)",
+        "Snapmaker U1 (0.6 nozzle) - Hardened Steel LAN"
     ],
     "version": "2.5.0.0",
     "wall_generator": "arachne",
@@ -28,11 +28,11 @@
     "support_type": "tree(auto)",
     "support_style": "tree_slim",
     "support_threshold_angle": "25",
-    "support_top_z_distance": "0.20",
+    "support_top_z_distance": "0.24",
     "support_bottom_z_distance": "0.20",
     "support_interface_top_layers": "2",
     "support_interface_spacing": "0.5",
-    "support_object_xy_distance": "0.50",
+    "support_object_xy_distance": "0.60",
     "tree_support_wall_count": "1",
     "tree_support_branch_diameter": "3.0",
     "plugins": [
@@ -94,35 +94,35 @@
         "500",
         "500"
     ],
-    "layer_height": "0.20",
-    "initial_layer_print_height": "0.20",
-    "wall_loops": "4",
-    "top_shell_layers": "6",
-    "bottom_shell_layers": "5",
+    "layer_height": "0.32",
+    "initial_layer_print_height": "0.25",
+    "wall_loops": "3",
+    "top_shell_layers": "4",
+    "bottom_shell_layers": "3",
     "sparse_infill_density": "15%",
     "sparse_infill_pattern": "gyroid",
     "wall_sequence": "inner-outer-inner wall",
-    "outer_wall_line_width": "0.42",
-    "inner_wall_line_width": "0.45",
-    "sparse_infill_line_width": "0.45",
+    "outer_wall_line_width": "0.62",
+    "inner_wall_line_width": "0.64",
+    "sparse_infill_line_width": "0.65",
     "outer_wall_speed": [
-        "180",
+        "160",
         "450",
-        "180",
+        "160",
         "450",
-        "180",
+        "160",
         "450",
-        "180",
+        "160",
         "450"
     ],
     "inner_wall_speed": [
-        "300",
+        "260",
         "500",
-        "300",
+        "260",
         "500",
-        "300",
+        "260",
         "500",
-        "300",
+        "260",
         "500"
     ],
     "sparse_infill_speed": [
@@ -145,15 +145,15 @@
         "260",
         "500"
     ],
-    "top_surface_speed": "110",
+    "top_surface_speed": "120",
     "support_speed": [
-        "160",
+        "150",
         "450",
-        "160",
+        "150",
         "450",
-        "160",
+        "150",
         "450",
-        "160",
+        "150",
         "450"
     ]
 }
