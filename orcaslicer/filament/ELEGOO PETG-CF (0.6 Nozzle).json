@@ -87,5 +87,8 @@
     ],
     "overhang_fan_speed": [
         "80"
+    ],
+    "required_nozzle_HRC": [
+        "3"
     ]
 }

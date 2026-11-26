@@ -26,15 +26,15 @@
     "brim_type": "no_brim",
     "enable_support": "0",
     "support_type": "tree(auto)",
-    "support_style": "tree_slim",
+    "support_style": "tree_hybrid",
     "support_threshold_angle": "25",
-    "support_top_z_distance": "0.20",
-    "support_bottom_z_distance": "0.20",
+    "support_top_z_distance": "0.22",
+    "support_bottom_z_distance": "0.28",
     "support_interface_top_layers": "2",
-    "support_interface_spacing": "0.5",
-    "support_object_xy_distance": "0.60",
-    "tree_support_wall_count": "1",
-    "tree_support_branch_diameter": "3.0",
+    "support_interface_spacing": "1.1",
+    "support_object_xy_distance": "1.0",
+    "tree_support_wall_count": "2",
+    "tree_support_branch_diameter": "3.5",
     "plugins": [
         "544a836a-bcbe-4517-ae33-90f33930682f;;U1 print setup"
     ],
@@ -148,13 +148,18 @@
     ],
     "top_surface_speed": "120",
     "support_speed": [
-        "150",
-        "450",
-        "150",
-        "450",
-        "150",
-        "450",
-        "150",
-        "450"
-    ]
+        "100",
+        "100",
+        "100",
+        "100",
+        "100",
+        "100",
+        "100",
+        "100"
+    ],
+    "tree_support_branch_angle": "40",
+    "tree_support_branch_diameter_angle": "6",
+    "tree_support_auto_brim": "0",
+    "tree_support_brim_width": "6",
+    "support_interface_pattern": "rectilinear"
 }

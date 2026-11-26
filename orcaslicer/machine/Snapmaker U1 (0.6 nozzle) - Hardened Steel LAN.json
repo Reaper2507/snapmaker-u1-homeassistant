@@ -1,9 +1,9 @@
 {
     "default_filament_profile": [
-        "Snapmaker SnapSpeed PLA – Perlweiß (U1-Lieferumfang)",
-        "Snapmaker SnapSpeed PLA – Gelb (U1-Lieferumfang)",
-        "Snapmaker SnapSpeed PLA – Rot (U1-Lieferumfang)",
-        "Snapmaker SnapSpeed PLA – Schwarz (U1-Lieferumfang)"
+        "Snapmaker PLA @U1",
+        "Snapmaker PLA @U1",
+        "Snapmaker PLA @U1",
+        "Snapmaker PLA @U1"
     ],
     "default_print_profile": "U1 Balanced (0.6) - Standard, Allround",
     "from": "User",
