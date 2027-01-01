@@ -1,0 +1,69 @@
+--- a/u1control/__init__.py
++++ b/u1control/__init__.py
+@@ -1611,8 +1611,14 @@
+         return pinned
+     if preference:
+         chosen = preference(names, head, tag)
+-        if chosen in names:
+-            return chosen
++        if chosen:
++            if chosen in names:
++                return chosen
++            bare_chosen = chosen[len("_local/spooler/"):] if chosen.startswith("_local/spooler/") else chosen
++            for n in names:
++                bare_n = n[len("_local/spooler/"):] if n.startswith("_local/spooler/") else n
++                if bare_n.casefold() == bare_chosen.casefold():
++                    return n
+     ftype = (tag.get("type") or head.get("type") or "").upper()
+     family = u1.material_family(ftype)
+     vendor = (tag.get("vendor") or tag.get("manufacturer") or head.get("vendor") or "").lower()
+@@ -1814,7 +1820,7 @@
+     return lookup
+ 
+ 
+-def spooler_preference(presets, bound, printer_label=""):
++def spooler_preference(presets, bound, printer_info=""):
+     """`preference` hook for pick_filament_preset: the Spooler preset of the head's bound spool."""
+     profiles = spooler_bridge.read_json(spooler_dir(), spooler_bridge.PROFILES_FILE)
+     problem = spooler_bridge.profiles_problem(profiles)
+@@ -1823,7 +1829,18 @@
+ 
+     def prefer(names, head, tag):
+         spool = bound(head["index"])
+-        return spooler_bridge.preset_for_spool(presets, spool, profiles, printer_label) if spool else None
++        if not spool:
++            return None
++        nozzle = ""
++        if isinstance(printer_info, dict):
++            nozzles = printer_info.get("nozzles") or []
++            if head["index"] < len(nozzles):
++                nozzle = nozzles[head["index"]]
++            model = printer_info.get("model") or printer_info.get("name") or ""
++        else:
++            model = str(printer_info or "")
++        printer_label = f"{model} {nozzle}".strip() if nozzle else model
++        return spooler_bridge.preset_for_spool(presets, spool, profiles, printer_label)
+     return prefer
+ 
+ 
+@@ -1834,8 +1851,10 @@
+     if not with_printer:
+         return meta, None, _user_presets_safe()
+     printer = orca.host.preset_bundle().current_printer_preset()
++    nozzle_str = clean(printer.config_value("nozzle_diameter"))
++    nozzles = [n.strip() for n in re.split(r"[,;]", nozzle_str) if n.strip()]
+     return meta, {"name": printer.name, "inherits": clean(printer.config_value("inherits")),
+-                  "model": clean(printer.config_value("printer_model"))}, _user_presets_safe()
++                  "model": clean(printer.config_value("printer_model")), "nozzles": nozzles}, _user_presets_safe()
+ 
+ 
+ def sync_project(heads, tags, overrides=None, preset_preference=None, bound=None):
+@@ -1848,7 +1867,7 @@
+     if printer is not None:
+         presets = spooler_bridge.spooler_presets(meta, (printer["name"], printer["inherits"]))
+         if presets:
+-            preset_preference = spooler_preference(presets, bound, printer["model"] or printer["name"])
++            preset_preference = spooler_preference(presets, bound, printer)
+     done, problems = [], []
+     colour_ok = True   # OrcaSlicer 2.5 refuses filament_colour here: a project setting, not a filament preset one
+     for head in heads:

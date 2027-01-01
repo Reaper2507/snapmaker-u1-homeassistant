@@ -30,7 +30,7 @@
         "hardened_steel",
         "hardened_steel"
     ],
-    "print_host": "192.168.178.182",
+    "print_host": "http://192.168.x.x:7125",
     "host_type": "moonraker",
     "default_print_profile": "U1 Mix Balanced (0.4+0.6) - Standard, Allround",
     "default_bed_type": "Textured PEI Plate",

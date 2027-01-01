@@ -1,0 +1,64 @@
+# Reference patch for spooler (Spoolman OrcaSlicer Plugin, 0.32.x - 0.37.0)
+# Canonical automated application & verification: tools/manage_customizations.py
+# Target: spooler/filament_profiles.py
+
+--- a/spooler/filament_profiles.py
++++ b/spooler/filament_profiles.py
+@@ -220,10 +220,25 @@
+     vendor = str((filament.get("vendor") or {}).get("name") or "").strip()
++    mat_upper = _material_key(filament.get("material"))
++    name_upper = str(filament.get("name") or "").upper()
++    is_abrasive = any(tok in mat_upper or tok in name_upper for tok in ("CF", "GF"))
++    compat = [target]
++    if "Snapmaker U1" in target:
++        extras = ["Snapmaker U1 (0.4+0.6 nozzle)", "Snapmaker U1 (0.4+0.6 nozzle) - Mix LAN"]
++        if "0.4" in target and not is_abrasive:
++            extras.append("Snapmaker U1 (0.4 nozzle) - Edelstahl LAN")
++        if "0.6" in target:
++            extras.append("Snapmaker U1 (0.6 nozzle) - Hardened Steel LAN")
++        for extra in extras:
++            if extra not in compat:
++                compat.append(extra)
+     preset = {
+         "type": "filament", "name": name, "from": "User", "instantiation": "true",
+         "inherits": parent, "version": "1.0.0",
+-        "compatible_printers": [target], "compatible_printers_condition": "",
++        "compatible_printers": compat, "compatible_printers_condition": "",
+         "filament_settings_id": [name],
+         # The colour OrcaSlicer gives a filament slot when this preset is picked for it.
+         "default_filament_colour": ["#" + profile_colour(filament)],
+     }
++    if is_abrasive:
++        preset["required_nozzle_HRC"] = ["3"]
+     if vendor:
+         preset["filament_vendor"] = [vendor]
+     extruder, bed = _num(filament.get("settings_extruder_temp")), _num(filament.get("settings_bed_temp"))
+     if extruder:
++        if "0.6" in target and "0.4" not in target:
++            extruder += 5
+         preset["nozzle_temperature"] = [_fmt(extruder)]
+         preset["nozzle_temperature_initial_layer"] = [_fmt(extruder)]
+     if bed:
+         preset.update(bed_temps(bed, parent_config))
++    if "PLA" in mat_upper and not is_abrasive:
++        for k in ("cool_plate_temp", "cool_plate_temp_initial_layer",
++                  "supertack_plate_temp", "supertack_plate_temp_initial_layer"):
++            preset[k] = ["35"]
+@@ -580,8 +595,18 @@
+ def stocked_filaments(spools: list[dict]) -> list[dict]:
+-    """Each filament that has at least one spool not archived, in Spoolman id order."""
++    """Each filament in Spoolman (or stocked in spools), in Spoolman id order."""
+     seen: dict = {}
++    try:
++        url = _sources.clean_url(_core.get_settings().get("spoolman_url"))
++        if url:
++            all_filaments = _sources._spoolman_open(url, "/api/v1/filament")
++            if isinstance(all_filaments, list):
++                for f in all_filaments:
++                    if isinstance(f, dict) and f.get("id") is not None:
++                        seen[f["id"]] = f
++    except Exception:
++        pass
+     for spool in spools or []:
+         filament = spool.get("filament") if isinstance(spool, dict) else None
+         if spool.get("archived") or not isinstance(filament, dict) or filament.get("id") is None:

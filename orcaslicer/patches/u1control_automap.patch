@@ -1,0 +1,21 @@
+# Patch for u1control (Snapmaker U1 OrcaSlicer Plugin)
+# Target: u1control/u1.py (match_cost function)
+# Issue: OrcaSlicer emits generic filament type in G-Code (e.g. "PLA"), but Toolhead has "PLA+".
+# The original code penalized any string difference with 1e6 penalty, causing Toolhead 1 (PLA Red)
+# to be chosen over Toolhead 4 (PLA+ Black) for a black PLA print, triggering false color mismatch warnings.
+# Fix: Normalize subtype variants (stripping '+', '_MATTE', ' MATTE') and add slot index match bonus (-500).
+
+--- a/u1control/u1.py
++++ b/u1control/u1.py
+@@ -445,7 +445,11 @@
+ def match_cost(f, h):
+     """Lower is a better filament -> toolhead fit: exact type, then family, then colour."""
+     s = colour_distance(f.get("colour"), h.get("colour"))
+-    if f.get("type") != h.get("type"):
++    ft = (f.get("type") or "").upper().replace("+", "").replace("_MATTE", "").replace(" MATTE", "").strip()
++    ht = (h.get("type") or "").upper().replace("+", "").replace("_MATTE", "").replace(" MATTE", "").strip()
++    if ft != ht:
+         s += 1e6 if material_family(f.get("type")) == material_family(h.get("type")) else 1e7
++    if f.get("index") == h.get("index"):
++        s -= 500  # Bonus when filament slot index matches toolhead index (Slot 4 -> Head 4)
+     return s
